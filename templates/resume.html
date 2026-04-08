@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Resume</title>
+    </head>
+    <body>
+
+    {% if template =="simple" %}
+        {% include "templates/simple.html" %}
+
+    {% elif template == "modern_dark" %}
+       {% include "templates/modern_dark.html" %}  
+        
+    {% elif template == "modern_blue" %}
+        {% include "templates/modern_blue.html" %}
+
+    {% elif template == "minimal_white" %}
+        {% include "templates/minimal_white.html" %}  
+        
+    {% elif template == "creative_gradient" %}
+        {% include "templates/creative_gradient.html" %}    
+
+    {% elif template == "card_ui" %}
+        {% include "templates/card_ui.html" %} 
+    
+    {% elif template == "professional_green" %}
+        {% include "templates/professional_green.html" %}    
+
+    {% elif template == "elegant_gray" %}
+        {% include "templates/elegant_gray.html" %}
+
+    {% elif template == "bold_red" %}
+        {% include "templates/bold_red.html" %}    
+
+    {% elif template == "classic_resume" %}
+        {% include "templates/classic_resume.html" %}      
+    
+        
+        
+    {% else %}
+        <h2>No Template Selected</h2>    
+          
+    {% endif %}    
+
+    <br><br>
+     <!-- DOWNLOAD BUTTON -->
+    {% if not pdf_mode %}
+    <div class="btn">
+        <a href="/download">
+            <button style="background:#2563eb; color:white; padding:10px 20px; border:none; border-radius:6px; cursor:pointer;">Download PDF</button>
+        </a>
+    </div>
+    {% endif %}
+
+
+    <!-- AI IMPROVEMENT
+    {% if ai_output %}
+        <h2>AI Improved Content</h2>
+        <div style="background:#f4f4f4; padding:15px; border-radius:10px;">
+        <p>{{ ai_output }}</p>
+    </div>
+    {% endif %} 
+-->
+    <!-- JOB SUGGESTIONS -->
+    {% if jobs %}
+    <div class="section">
+        <h2>Job Suggestions</h2>
+        <ul>
+            {% for job in jobs %}
+                <li>{{ job }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- SKILL GAP 
+    {% if analysis %}
+    <div class="section">
+        <h2>Skill Gap Analysis</h2>
+        {% for item in analysis %}
+            <p><b>{{ item.job }}</b> - Match: {{ item.match }}%</p>
+            <p>Missing: {{ item.missing }}</p>
+            <hr>
+        {% endfor %}
+    </div>
+    {% endif %}-->
+
+    <!-- SUGGESTIONS -->
+    {% if suggestions %}
+    <div class="section">
+        <h2>Resume Suggestions</h2>
+        <ul>
+            {% for s in suggestions %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+
+</div>
+
+</body>
+</html>

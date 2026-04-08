@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>AI Resume Builder</title>
+        <style>
+            body{ 
+                margin: 0;
+                font-family: 'Segoe UI';
+                background: linear-gradient(to right, #667eea, #764ba2);
+                color: white;
+                text-align: center;
+            }
+            .container {
+                 margin-top: 140px;
+                 padding: 0 20px;
+            }
+            h1 {
+                font-size: 45px;
+            }
+            p {
+                font-size: 18px;
+                margin-bottom: 30px;
+            }
+            button {
+                padding: 12px 30px;
+                margin:10px;
+                border: none;
+                border-radius: 25px;
+                background: white;
+                color: #333;
+                font-size: 16px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            button:hover {
+                transform: scale(1.1);
+                background: #ddd;
+            }
+            header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px); /* Glass effect */
+        font-weight: bold;
+        letter-spacing: 1px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Primary CTA (Signup) */
+    .btn-primary {
+        background: white;
+        color: #764ba2;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Secondary CTA (Login) */
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+    .btn-secondary:hover {
+        background: white;
+        color: #764ba2;
+    }
+    .template-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.template-row img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+.template-row img {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+        </style>  
+    </head>   
+    
+    <body>
+       <header>
+        AI RESUME BUILDER AND JOB SUGGESTIONS
+    </header>
+    
+    <div class="container">
+        <h1>AI Resume Builder</h1>   
+        <p>Create professional resumes with AI & get job suggestions instantly</p>
+
+        <a href="/signup">
+            <button class="btn-primary">Get Started </button>
+        </a>
+        <a href="/login">
+            <button class="btn-secondary">Login</button>
+        </a>
+    </div>
+    <h2 style="text-align:center; margin-top:50px;">Choose a Template</h2>
+
+<div class="template-row">
+
+    <a href="/form?template=simple">
+        <img src="{{ url_for('static', filename='templates/simple.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=modern_blue">
+        <img src="{{ url_for('static', filename='templates/modern_blue.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=card_ui">
+        <img src="{{ url_for('static', filename='templates/card_ui.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+<br><br>
+    <a href="/form?template=modern_dark">
+        <img src="{{ url_for('static', filename='templates/modern_dark.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=bold_red">
+        <img src="{{ url_for('static', filename='templates/bold_red.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=creative_gradient">
+        <img src="{{ url_for('static', filename='templates/creative_gradient.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+    <br><br>
+
+    <a href="/form?template=elegant_gray">
+        <img src="{{ url_for('static', filename='templates/elegant_gray.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=minimal_white">
+        <img src="{{ url_for('static', filename='templates/minimal_white.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+    <a href="/form?template=professional_green">
+        <img src="{{ url_for('static', filename='templates/professional_green.png') }}" width="500" height="500" style="border-radius:10px;">
+    </a>
+
+</div>
+<footer style="background: rgba(0,0,0,0.3); color: white; text-align: center; padding: 30px 20px; margin-top: 50px;">
+    <p>&copy; 2026 AI Resume Builder and Job Suggestions. All rights reserved.</p>
+    <p>
+        <a href="/privacy" style="color: #fff; text-decoration: underline; margin: 0 10px;">Privacy Policy</a> |
+        <a href="/terms" style="color: #fff; text-decoration: underline; margin: 0 10px;">Terms of Service</a> |
+        <a href="/contact" style="color: #fff; text-decoration: underline; margin: 0 10px;">Contact Us</a>
+    </p>
+</footer>
+</body>
+</html>

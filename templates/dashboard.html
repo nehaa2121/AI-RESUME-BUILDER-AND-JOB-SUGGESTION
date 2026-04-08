@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+        <style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background:linear-gradient(to right, #667eea, #764ba2);
+        color: #333;
+        margin: 0;
+        padding: 40px;
+    }
+
+    h1 { color: #ccdafa; }
+
+    /* The Grid Container */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, min-max(300px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .card {
+        background: white;
+        border: none;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card h3 { margin-top: 0; color: #182848; }
+
+    .btn-new {
+        background: linear-gradient(to right, #667eea, #48256a);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+</style>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Your Saved Resumes</h1>
+        <a href="/form">
+            <button class="btn-new">+ Create New Resume</button>
+        </a>
+    </div>
+
+    <div class="dashboard-grid">
+        {% if resumes %}
+            {% for r in resumes %}
+            <div class="card">
+                <h3>{{ r[1] }}</h3> <p><strong>Email:</strong> {{ r[2] }}</p>
+                <p><strong>Skills:</strong> {{ r[8] }}</p>
+                <hr style="border: 0; border-top: 1px solid #eee;">
+                <p style="font-size: 0.8rem; color: #888;">ID: #{{ r[0] }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="grid-column: 1/-1; text-align: center; margin-top: 50px;">
+                <p>No resumes saved yet. Start building one now!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+        </html>
